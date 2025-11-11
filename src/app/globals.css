@@ -1,26 +1,181 @@
-@import "tailwindcss";
+/* ===============================
+   Tailwind Base Imports
+   =============================== */
+@import 'tailwindcss';
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+/* ===============================
+   Dark Mode Variant
+   =============================== */
+@custom-variant dark (&:is(.dark *));
 
+/* ===============================
+   Theme Variable Schema
+   =============================== */
 @theme inline {
   --color-background: var(--background);
+  --color-background-secondary: var(--background-secondary);
+  --color-background-tertiary: var(--background-tertiary);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-secondary: var(--foreground-secondary);
+  --color-foreground-muted: var(--foreground-muted);
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-card: var(--card);
+  --color-card-secondary: var(--card-secondary);
+  --color-ring: var(--ring);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ===============================
+   Light Theme
+   =============================== */
+:root {
+  --radius: 0.625rem;
+
+  /* Backgrounds */
+  --background: #FAFFFA;
+  --background-secondary: #EDF6EA;
+  --background-tertiary: #F0F7F0;
+
+  /* Text Colors */
+  --foreground: #1F1F1F;
+  --foreground-secondary: #353535;
+  --foreground-muted: #909691;
+
+  /* Cards */
+  --card: #FFFFFF;
+  --card-secondary: #F7FBF7;
+  --card-foreground: #1F1F1F;
+
+  /* Core Colors */
+  --primary: #40725F;
+  --secondary: #e1ebe1;
+  --secondary-light: #eef6eb;
+  --accent: #909691;
+
+  /* Borders & Rings */
+  --border: #E0EAE0;
+  --ring: #40725F;
+
+  /* Scrollbars */
+  --scrollbar-main: #353535;
+  --scrollbar-sub: #9CB8A5;
+
+  /* Sidebar */
+  --sidebar: #FAFFFA;
+  --sidebar-foreground: #353535;
+  --sidebar-accent: #40725F;
+  --sidebar-border: #E0EAE0;
+
+  /* Helper RGB vars */
+  --primary-rgb: 64, 114, 95;
+  --accent-rgb: 144, 150, 145;
+  --background-rgb: 250, 255, 250;
+  --foreground-rgb: 31, 31, 31;
+}
+
+/* ===============================
+   Dark Theme
+   =============================== */
+.dark {
+  --background: #1E1E1E;
+  --background-secondary: #252A28;
+  --background-tertiary: #2F3532;
+
+  --foreground: #FAFFFA;
+  --foreground-secondary: #D8E4DD;
+  --foreground-muted: #9CB8A5;
+
+  --card: #28322D;
+  --card-secondary: #313C37;
+  --card-foreground: #FAFFFA;
+
+  --primary: #9CB8A5;
+  --secondary: #3D4A44;
+  --secondary-light: #454F4A;
+  --accent: #909691;
+
+  --border: #3F4C45;
+  --ring: #40725F;
+
+  --scrollbar-main: #9CB8A5;
+  --scrollbar-sub: #40725F;
+
+  --sidebar: #222826;
+  --sidebar-foreground: #FAFFFA;
+  --sidebar-accent: #9CB8A5;
+  --sidebar-border: #3F4C45;
+
+  --primary-rgb: 156, 184, 165;
+  --accent-rgb: 144, 150, 145;
+  --background-rgb: 30, 30, 30;
+  --foreground-rgb: 250, 255, 250;
+}
+
+/* ===============================
+   Base Styles
+   =============================== */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    max-width: 1920px;
+    margin: 0 auto;
+
+    /* Use Poppins site-wide (provided by next/font/google) */
+    font-family: var(--font-poppins), system-ui, -apple-system, "Segoe UI",
+                 Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ===============================
+   Scrollbars
+   =============================== */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-main);
+  border-radius: 6px;
+}
+
+.subsection::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-sub);
+}
+
+/* ===============================
+   Links & Active Menus
+   =============================== */
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+.activemenu {
+  color: #f57a08;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ===============================
+   Text Gradient Helper
+   =============================== */
+.text-gradient {
+  background: linear-gradient(90deg, rgb(var(--primary-rgb)), rgb(var(--accent-rgb)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
